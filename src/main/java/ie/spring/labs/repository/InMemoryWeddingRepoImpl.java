@@ -3,9 +3,13 @@ package ie.spring.labs.repository;
 import ie.spring.labs.repository.entities.Person;
 import ie.spring.labs.repository.entities.Guest;
 import ie.spring.labs.repository.entities.Wedding;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
+@Repository
+@Profile("guests")
 public class InMemoryWeddingRepoImpl implements WeddingRepository {
     private final Map<String, Wedding> weddings = new HashMap<>();
 

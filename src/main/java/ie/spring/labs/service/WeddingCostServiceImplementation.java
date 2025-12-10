@@ -6,20 +6,28 @@ import ie.spring.labs.service.dto.WeddingCostBreakdown;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Slf4j
+@Service
 public class WeddingCostServiceImplementation implements WeddingCostService {
 
     private final WeddingRepository weddingRepository;
 
-    // This would be better not hardcoded but suffices for now.
-    // We can edit this later.
-    final double taxRate = 0.15;
+    @Value("${tax_rate}")
+    double taxRate;
 
+    @Autowired
     public WeddingCostServiceImplementation(WeddingRepository weddingRepository) {
         this.weddingRepository = weddingRepository;
+    }
+
+    public void setTaxRate(double taxRate) {
+        this.taxRate = taxRate;
     }
 
     @PostConstruct

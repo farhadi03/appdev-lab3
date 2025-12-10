@@ -29,6 +29,7 @@ public class WeddingCostServiceImplementationJavaTest {
     public void setUp() {
         mockRepo = mock(WeddingRepository.class);
         service = new WeddingCostServiceImplementation(mockRepo);
+        service.setTaxRate(0.12);
     }
 
     // Testing the maths for costing the wedding is correct. This is not testing getNumberOfGuests() is correct
@@ -53,10 +54,10 @@ public class WeddingCostServiceImplementationJavaTest {
         // Call the calculateWeddingCost() method which in turn calls the findById() method of WeddingService,
         // whose behaviour we have mocked.
         WeddingCostBreakdown result = service.calculateWeddingCost(weddingId);
-        // Define the expected values
+        // Define the expected values (tax rate is 0.12 from setUp)
         double expectedBase = 1000.0;
-        double expectedVat = 150;
-        double expectedTotal = 1150;
+        double expectedVat = 120.0; // 1000 * 0.12
+        double expectedTotal = 1120.0; // 1000 + 120
         WeddingCostBreakdown expectedBreakdown = new WeddingCostBreakdown(expectedBase, expectedVat, expectedTotal);
         // Check individual values
         assertEquals(expectedBase, result.baseCost(), 0.001);

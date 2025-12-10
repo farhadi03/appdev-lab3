@@ -1,23 +1,22 @@
 package ie.spring.labs.config;
 
-import ie.spring.labs.repository.InMemoryWeddingRepoImpl;
-import ie.spring.labs.repository.WeddingRepository;
-import ie.spring.labs.service.WeddingCostService;
-import ie.spring.labs.service.WeddingCostServiceImplementation;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
+import org.springframework.context.support.ResourceBundleMessageSource;
 
 @Configuration
+@ComponentScan({"ie.spring.labs"})
+@PropertySource("classpath:application.properties")
 public class SpringConfig {
 
     @Bean
-    public WeddingRepository weddingRepository() {
-        return new InMemoryWeddingRepoImpl();
-    }
-
-    @Bean
-    public WeddingCostService weddingCostService(WeddingRepository weddingRepository) {
-        return new WeddingCostServiceImplementation(weddingRepository);
+    public MessageSource messageSource() {
+        ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
+        messageSource.setBasename("messages");
+        return messageSource;
     }
 }
 
